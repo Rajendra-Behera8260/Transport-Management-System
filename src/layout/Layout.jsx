@@ -1,18 +1,13 @@
-import React from 'react'
-import Navbar from '../component/navbar/Navbar'
-import { Outlet } from 'react-router-dom'
-// import Sidebar from '../component/Pages_sidebar/Sidebar'
-
+import Navbar from "../component/navbar/Navbar";
+import { Outlet } from "react-router-dom";
 
 const Layout = () => {
   return (
-    <div>
-        {/* <Sidebar/> */}
-        <Navbar/>
-        <Outlet/>
-
+    <div className="app-shell">
+      <Navbar />
+      <Outlet />
     </div>
-  )
-}
+  );
+};
 
-export default Layout
+export default Layout;

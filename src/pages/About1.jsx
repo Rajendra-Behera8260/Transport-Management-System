@@ -1,159 +1,115 @@
-import React from "react";
+import { motion } from "framer-motion";
+
+const MotionDiv = motion.div;
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 60 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
+};
 
 const About = () => {
   return (
-    <div className="font-sans">
-      {/* Hero Section */}
-      <section className="bg-blue-700 text-white py-20 text-center">
-        <h1 className="text-4xl font-bold">
-          About Transport Management System
-        </h1>
-        <p className="mt-6 max-w-2xl mx-auto text-blue-100">
-          Empowering businesses with smart, efficient, and reliable transport
-          management solutions.
-        </p>
+    <div className="overflow-hidden">
+      <section className="bg-[linear-gradient(135deg,#0f172a_0%,#1d4ed8_52%,#0891b2_100%)] py-18 text-white md:py-24">
+        <div className="section-container text-center">
+          <MotionDiv initial="hidden" animate="visible" variants={fadeUp}>
+            <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-sky-100">
+              About TMS
+            </span>
+            <h1 className="mt-6 text-4xl font-semibold tracking-tight md:text-5xl">
+              Transport management with a more dependable operating flow.
+            </h1>
+            <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-blue-100/90 md:text-lg">
+              TMS is designed to bring booking coordination, fleet records, driver oversight,
+              and route planning into one professional environment.
+            </p>
+          </MotionDiv>
+        </div>
       </section>
 
-      {/* Company Overview */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-6 md:flex items-center">
-          <div className="md:w-2/3 overflow-hidden">
+      <section className="section-container py-16 md:py-20">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <MotionDiv
+            className="overflow-hidden rounded-[30px] shadow-2xl shadow-slate-200/70"
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
             <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdSqj3ynYVfkQM_hRpRDoPZPu1hQ4PZIa0og&s"
+              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d"
               alt="Transport Overview"
-              className="rounded-xl shadow-lg"
+              className="hover:scale-110 transition duration-700"
             />
-          </div>
-          <div className="md:w-1/2 md:pl-12 mt-10 md:mt-0">
-            <h2 className="text-3xl font-bold text-blue-800">
-              Who We Are
-            </h2>
-            <p className="mt-6 text-gray-600">
-              Transport Management System is designed to simplify fleet and
-              logistics operations. Our platform helps organizations manage
-              vehicles, drivers, routes, and schedules in one centralized
-              system.
+          </MotionDiv>
+
+          <MotionDiv
+            className="glass-panel p-8"
+            initial={{ opacity: 0, x: 100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="section-title">Who We Are</h2>
+            <p className="mt-6 text-base leading-8 text-slate-600">
+              Our platform simplifies transport coordination for teams that need a clearer way to
+              monitor vehicles, drivers, routes, and day-to-day service activity.
             </p>
-            <p className="mt-4 text-gray-600">
-              We focus on efficiency, cost reduction, and operational
-              transparency through real-time tracking and intelligent route
-              optimization.
+            <p className="mt-4 text-base leading-8 text-slate-600">
+              The goal is straightforward: make transport operations feel structured, measurable,
+              and easier to manage under real working conditions.
             </p>
-          </div>
+          </MotionDiv>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-10">
-          <div className="bg-blue-50 p-8 rounded-xl shadow">
-            <h3 className="text-2xl font-bold text-blue-700">Our Mission</h3>
-            <p className="mt-4 text-gray-600">
-              To deliver innovative transport management solutions that enhance
-              productivity, improve safety, and reduce operational costs for
-              businesses of all sizes.
+      <section className="bg-white py-16 md:py-20">
+        <div className="section-container grid gap-6 md:grid-cols-2">
+          <MotionDiv
+            className="surface-card p-8 transition duration-300 hover:-translate-y-1"
+            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 80 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h3 className="text-2xl font-semibold text-slate-900">Our Mission</h3>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Deliver innovative transport solutions that enhance productivity,
+              improve safety, and reduce operational costs.
             </p>
-          </div>
+          </MotionDiv>
 
-          <div className="bg-blue-50 p-8 rounded-xl shadow">
-            <h3 className="text-2xl font-bold text-blue-700">Our Vision</h3>
-            <p className="mt-4 text-gray-600">
-              To become a leading digital solution provider in transport and
-              fleet management through technology-driven innovation.
+          <MotionDiv
+            className="surface-card p-8 transition duration-300 hover:-translate-y-1"
+            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 80 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <h3 className="text-2xl font-semibold text-slate-900">Our Vision</h3>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Become a leading digital transport solution provider through
+              technology-driven innovation.
             </p>
-          </div>
+          </MotionDiv>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-20 bg-gray-50 text-center">
-        <div className="container mx-auto px-6">
-          <h3 className="text-3xl font-bold text-blue-800">
-            Why Choose Us?
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12">
-            <div className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h4 className="text-xl font-semibold text-blue-700">
-                Real-Time Monitoring
-              </h4>
-              <p className="mt-4 text-gray-600">
-                Track vehicles and routes instantly with live updates.
+      <section className="section-container py-16 md:py-20 text-center">
+        <h3 className="section-title">Why Teams Choose TMS</h3>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {["Real-Time Monitoring", "Cost Optimization", "Easy Management"].map((title, index) => (
+            <MotionDiv
+              key={index}
+              className="surface-card p-8 transition duration-300 hover:-translate-y-1"
+              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 80 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+            >
+              <h4 className="text-xl font-semibold text-slate-900">{title}</h4>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                Powerful tools designed to optimize transport performance.
               </p>
-            </div>
-
-            <div className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h4 className="text-xl font-semibold text-blue-700">
-                Cost Optimization
-              </h4>
-              <p className="mt-4 text-gray-600">
-                Reduce fuel and operational costs with smart planning tools.
-              </p>
-            </div>
-
-            <div className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h4 className="text-xl font-semibold text-blue-700">
-                Easy Management
-              </h4>
-              <p className="mt-4 text-gray-600">
-                Manage drivers, vehicles, and schedules from one dashboard.
-              </p>
-            </div>
-          </div>
+            </MotionDiv>
+          ))}
         </div>
       </section>
-
-      {/* Team Section */}
-      <section className="py-20 bg-white text-center">
-        <div className="container mx-auto px-6">
-          <h3 className="text-3xl font-bold text-blue-800">
-            Meet Our Team
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12">
-            <div className="p-6">
-              <img
-                src="https://randomuser.me/api/portraits/men/32.jpg"
-                alt="Team Member"
-                className="w-32 h-32 mx-auto rounded-full shadow-lg"
-              />
-              <h4 className="mt-4 text-xl font-semibold text-blue-700">
-                John Smith
-              </h4>
-              <p className="text-gray-500">Project Manager</p>
-            </div>
-
-            <div className="p-6">
-              <img
-                src="https://randomuser.me/api/portraits/women/44.jpg"
-                alt="Team Member"
-                className="w-32 h-32 mx-auto rounded-full shadow-lg"
-              />
-              <h4 className="mt-4 text-xl font-semibold text-blue-700">
-                Sarah Johnson
-              </h4>
-              <p className="text-gray-500">Lead Developer</p>
-            </div>
-
-            <div className="p-6">
-              <img
-                src="https://randomuser.me/api/portraits/men/65.jpg"
-                alt="Team Member"
-                className="w-32 h-32 mx-auto rounded-full shadow-lg"
-              />
-              <h4 className="mt-4 text-xl font-semibold text-blue-700">
-                David Lee
-              </h4>
-              <p className="text-gray-500">Operations Head</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-6 text-center">
-        <p>© 2026 Transport Management System. All rights reserved.</p>
-      </footer>
     </div>
   );
 };
