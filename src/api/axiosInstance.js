@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL ="http://localhost:9080";
+const API_BASE_URL ="https://tms-backend-xopl.onrender.com/";
 
 export const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
